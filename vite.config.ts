@@ -52,12 +52,14 @@ type FigmaSiteConfiguration = {
   language?: string;
   robots?: {
     index?: boolean;
+    crawl?: boolean;
   };
   icons?: {
     icon?: string;
   };
   openGraph?: {
     image?: string;
+    imageAlt?: string;
   };
   analytics?: {
     googleAnalyticsId?: string;
@@ -91,13 +93,17 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   // support SVG favicons, even though browsers do.
   const favicon = config.icons?.icon ?? "/favicon.png";
   const socialImage = config.openGraph?.image ?? "";
+  const socialImageAlt = config.openGraph?.imageAlt;
   const language = sanitizeHtmlValue(config.language) || "en";
   const googleAnalyticsId = sanitizeHtmlValue(config.analytics?.googleAnalyticsId);
   const headStart = config.customScripts?.headStart ?? "";
   const headEnd = config.customScripts?.headEnd ?? "";
   const bodyStart = config.customScripts?.bodyStart ?? "";
   const bodyEnd = config.customScripts?.bodyEnd ?? "";
-  const robotsTxt = config.robots?.index === false ? "User-agent: *\nDisallow: /\n" : "";
+  const robotsTxt =
+    config.robots?.index === false && config.robots.crawl !== true
+      ? "User-agent: *\nDisallow: /\n"
+      : "";
 
   return {
     name: "figma-site-configuration",
@@ -179,6 +185,20 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
               injectTo: "head",
             },
           );
+          if (socialImageAlt) {
+            tags.push(
+              {
+                tag: "meta",
+                attrs: { property: "og:image:alt", content: socialImageAlt },
+                injectTo: "head",
+              },
+              {
+                tag: "meta",
+                attrs: { name: "twitter:image:alt", content: socialImageAlt },
+                injectTo: "head",
+              },
+            );
+          }
         }
 
         if (googleAnalyticsId) {
