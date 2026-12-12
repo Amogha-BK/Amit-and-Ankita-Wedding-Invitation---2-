@@ -1,5 +1,5 @@
 export type Celebration = {
-  id: "sufi" | "cocktail" | "wedding" | "reception";
+  id: "sufi" | "wedding" | "reception";
   shortName: string;
   title: string;
   dateLabel: string;
@@ -10,7 +10,7 @@ export type Celebration = {
   end: string;
   calendarTitle: string;
   image: string;
-  scene: "lanterns" | "cocktail" | "fire" | "candlelight";
+  scene: "lanterns" | "fire" | "candlelight";
   mapUrl: string;
   phereTime?: string;
 };
@@ -69,21 +69,6 @@ export const invitationConfig = {
       calendarTitle: "Ek Shaam Sufi Ke Naam",
       image: "/assets/sufi-artwork-v1.jpg",
       scene: "lanterns",
-      mapUrl: venueMap,
-    },
-    {
-      id: "cocktail",
-      shortName: "Cocktail Evening",
-      title: "Cocktail Evening",
-      dateLabel: "Saturday, 23 January 2027",
-      timeLabel: "7:00 PM onwards",
-      venue: "Jardin, Nipania Road, Indore",
-      supportingLine: "Raise a glass with us for an evening of cocktails, music and good company.",
-      start: "20270123T190000",
-      end: "20270123T210000",
-      calendarTitle: "Cocktail Evening with Amit & Ankita",
-      image: "/assets/cocktail-artwork-v1.jpg",
-      scene: "cocktail",
       mapUrl: venueMap,
     },
     {
