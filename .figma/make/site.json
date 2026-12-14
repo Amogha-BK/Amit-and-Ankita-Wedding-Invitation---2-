@@ -1,8 +1,8 @@
 {
   "title": "Amit and Ankita wedding",
-  "description": "Amit and Ankita’s interactive wedding invitation shares celebration details, venue directions, calendar downloads, a live countdown and WhatsApp RSVP in one place.",
+  "description": "Amit & Ankita Wedding Invitation 2 · 24 January 2027 · Indore. Explore the celebrations, get directions and RSVP.",
   "openGraph": {
-    "image": "https://amit-and-ankita-wedding-invitation.vercel.app/assets/wedding-share-cover-v1.jpg",
+    "image": "https://amit-and-ankita-wedding-invitation-delta.vercel.app/assets/wedding-share-cover-v1.jpg",
     "imageAlt": "Illustrated portrait of Amit and Ankita. 24 January 2027, Indore."
   },
   "robots": {
