@@ -1,5 +1,5 @@
 export type Celebration = {
-  id: "sufi" | "wedding" | "reception";
+  id: "wedding" | "reception";
   shortName: string;
   title: string;
   dateLabel: string;
@@ -10,7 +10,7 @@ export type Celebration = {
   end: string;
   calendarTitle: string;
   image: string;
-  scene: "lanterns" | "fire" | "candlelight";
+  scene: "fire" | "candlelight";
   mapUrl: string;
   phereTime?: string;
 };
@@ -31,7 +31,6 @@ export const invitationConfig = {
   introMedallion: "/assets/amit-ankita-medallion.png",
   assets: {
     originalMonogramPoster: "/assets/image-1",
-    sufi: "/assets/sufi-artwork-v1.jpg",
     wedding: "/assets/wedding-artwork-v1.jpg",
     reception: "/assets/reception-artwork-v1.jpg",
     visualReferences: [
@@ -56,21 +55,6 @@ export const invitationConfig = {
     whatsappHostNumber: "",
   },
   celebrations: [
-    {
-      id: "sufi",
-      shortName: "Sufi Evening",
-      title: "Ek Shaam Sufi Ke Naam",
-      dateLabel: "Saturday, 23 January 2027",
-      timeLabel: "9:00 PM onwards",
-      venue: "Jardin, Nipania Road, Indore",
-      supportingLine: "An evening of music, mehfil and celebration.",
-      start: "20270123T210000",
-      end: "20270123T235900",
-      calendarTitle: "Ek Shaam Sufi Ke Naam",
-      image: "/assets/sufi-artwork-v1.jpg",
-      scene: "lanterns",
-      mapUrl: venueMap,
-    },
     {
       id: "wedding",
       shortName: "Baraat & Wedding Celebrations",
